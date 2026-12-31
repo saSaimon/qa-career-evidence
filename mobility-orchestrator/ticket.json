@@ -1,0 +1,12 @@
+{
+  "id": "FICTIONAL-MOBILITY-001",
+  "title": "Verify secure ride lifecycle against an isolated mock fleet",
+  "criteria": [
+    "AC1",
+    "AC2",
+    "AC3",
+    "AC4",
+    "AC5",
+    "AC6"
+  ]
+}

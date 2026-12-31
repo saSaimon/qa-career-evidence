@@ -1,0 +1,731 @@
+[
+  {
+    "id": "M01",
+    "criterion": "AC1",
+    "name": "Owner reads vehicle",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/vehicles/v1",
+        "actor": "north",
+        "body": null,
+        "fault": null,
+        "expected_http": 200,
+        "expected_code": "OK",
+        "expected_fields": {
+          "state": "available"
+        }
+      }
+    ],
+    "expected_state": {
+      "vehicles": {
+        "v1": "available",
+        "v2": "unavailable",
+        "v3": "available"
+      },
+      "rides": {},
+      "events": []
+    }
+  },
+  {
+    "id": "M02",
+    "criterion": "AC1",
+    "name": "Cross-tenant view denied",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/vehicles/v3",
+        "actor": "north",
+        "body": null,
+        "fault": null,
+        "expected_http": 403,
+        "expected_code": "DENIED",
+        "expected_fields": {}
+      }
+    ],
+    "expected_state": {
+      "vehicles": {
+        "v1": "available",
+        "v2": "unavailable",
+        "v3": "available"
+      },
+      "rides": {},
+      "events": []
+    }
+  },
+  {
+    "id": "M03",
+    "criterion": "AC1",
+    "name": "Unauthenticated read denied",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/vehicles/v1",
+        "actor": "",
+        "body": null,
+        "fault": null,
+        "expected_http": 401,
+        "expected_code": "AUTH_REQUIRED",
+        "expected_fields": {}
+      }
+    ],
+    "expected_state": {
+      "vehicles": {
+        "v1": "available",
+        "v2": "unavailable",
+        "v3": "available"
+      },
+      "rides": {},
+      "events": []
+    }
+  },
+  {
+    "id": "M04",
+    "criterion": "AC2",
+    "name": "Eligible ride start",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/rides/start",
+        "actor": "north",
+        "body": {
+          "ride": "r1",
+          "vehicle": "v1"
+        },
+        "fault": null,
+        "expected_http": 200,
+        "expected_code": "STARTED",
+        "expected_fields": {
+          "state": "active",
+          "ride": "r1"
+        }
+      }
+    ],
+    "expected_state": {
+      "vehicles": {
+        "v1": "in_use",
+        "v2": "unavailable",
+        "v3": "available"
+      },
+      "rides": {
+        "r1": {
+          "state": "active",
+          "cents": 0
+        }
+      },
+      "events": [
+        [
+          "r1",
+          "start",
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "id": "M05",
+    "criterion": "AC2",
+    "name": "Unavailable vehicle",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/rides/start",
+        "actor": "north",
+        "body": {
+          "ride": "r1",
+          "vehicle": "v2"
+        },
+        "fault": null,
+        "expected_http": 409,
+        "expected_code": "UNAVAILABLE",
+        "expected_fields": {}
+      }
+    ],
+    "expected_state": {
+      "vehicles": {
+        "v1": "available",
+        "v2": "unavailable",
+        "v3": "available"
+      },
+      "rides": {},
+      "events": []
+    }
+  },
+  {
+    "id": "M06",
+    "criterion": "AC1",
+    "name": "Cross-tenant start denied",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/rides/start",
+        "actor": "north",
+        "body": {
+          "ride": "r1",
+          "vehicle": "v3"
+        },
+        "fault": null,
+        "expected_http": 403,
+        "expected_code": "DENIED",
+        "expected_fields": {}
+      }
+    ],
+    "expected_state": {
+      "vehicles": {
+        "v1": "available",
+        "v2": "unavailable",
+        "v3": "available"
+      },
+      "rides": {},
+      "events": []
+    }
+  },
+  {
+    "id": "M07",
+    "criterion": "AC3",
+    "name": "Unlock failure does not create ride",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/rides/start",
+        "actor": "north",
+        "body": {
+          "ride": "r1",
+          "vehicle": "v1"
+        },
+        "fault": "unlock",
+        "expected_http": 503,
+        "expected_code": "UNLOCK_FAILED",
+        "expected_fields": {}
+      }
+    ],
+    "expected_state": {
+      "vehicles": {
+        "v1": "available",
+        "v2": "unavailable",
+        "v3": "available"
+      },
+      "rides": {},
+      "events": []
+    }
+  },
+  {
+    "id": "M08",
+    "criterion": "AC4",
+    "name": "Repeated start is idempotent",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/rides/start",
+        "actor": "north",
+        "body": {
+          "ride": "r1",
+          "vehicle": "v1"
+        },
+        "fault": null,
+        "expected_http": 200,
+        "expected_code": "STARTED",
+        "expected_fields": {
+          "state": "active",
+          "ride": "r1"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rides/start",
+        "actor": "north",
+        "body": {
+          "ride": "r1",
+          "vehicle": "v1"
+        },
+        "fault": null,
+        "expected_http": 200,
+        "expected_code": "ALREADY_STARTED",
+        "expected_fields": {
+          "state": "active"
+        }
+      }
+    ],
+    "expected_state": {
+      "vehicles": {
+        "v1": "in_use",
+        "v2": "unavailable",
+        "v3": "available"
+      },
+      "rides": {
+        "r1": {
+          "state": "active",
+          "cents": 0
+        }
+      },
+      "events": [
+        [
+          "r1",
+          "start",
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "id": "M09",
+    "criterion": "AC5",
+    "name": "End ride and tariff",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/rides/start",
+        "actor": "north",
+        "body": {
+          "ride": "r1",
+          "vehicle": "v1"
+        },
+        "fault": null,
+        "expected_http": 200,
+        "expected_code": "STARTED",
+        "expected_fields": {
+          "state": "active",
+          "ride": "r1"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rides/r1/end",
+        "actor": "north",
+        "body": {
+          "minutes": 3
+        },
+        "fault": null,
+        "expected_http": 200,
+        "expected_code": "ENDED",
+        "expected_fields": {
+          "state": "ended",
+          "cents": 160
+        }
+      }
+    ],
+    "expected_state": {
+      "vehicles": {
+        "v1": "available",
+        "v2": "unavailable",
+        "v3": "available"
+      },
+      "rides": {
+        "r1": {
+          "state": "ended",
+          "cents": 160
+        }
+      },
+      "events": [
+        [
+          "r1",
+          "start",
+          0
+        ],
+        [
+          "r1",
+          "charge",
+          160
+        ]
+      ]
+    }
+  },
+  {
+    "id": "M10",
+    "criterion": "AC4",
+    "name": "Duplicate end must not charge again",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/rides/start",
+        "actor": "north",
+        "body": {
+          "ride": "r1",
+          "vehicle": "v1"
+        },
+        "fault": null,
+        "expected_http": 200,
+        "expected_code": "STARTED",
+        "expected_fields": {
+          "state": "active",
+          "ride": "r1"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rides/r1/end",
+        "actor": "north",
+        "body": {
+          "minutes": 3
+        },
+        "fault": null,
+        "expected_http": 200,
+        "expected_code": "ENDED",
+        "expected_fields": {
+          "state": "ended",
+          "cents": 160
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rides/r1/end",
+        "actor": "north",
+        "body": {
+          "minutes": 3
+        },
+        "fault": null,
+        "expected_http": 200,
+        "expected_code": "ALREADY_ENDED",
+        "expected_fields": {
+          "state": "ended",
+          "cents": 160
+        }
+      }
+    ],
+    "expected_state": {
+      "vehicles": {
+        "v1": "available",
+        "v2": "unavailable",
+        "v3": "available"
+      },
+      "rides": {
+        "r1": {
+          "state": "ended",
+          "cents": 160
+        }
+      },
+      "events": [
+        [
+          "r1",
+          "start",
+          0
+        ],
+        [
+          "r1",
+          "charge",
+          160
+        ]
+      ]
+    }
+  },
+  {
+    "id": "M11",
+    "criterion": "AC3",
+    "name": "Settlement failure no state write",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/rides/start",
+        "actor": "north",
+        "body": {
+          "ride": "r1",
+          "vehicle": "v1"
+        },
+        "fault": null,
+        "expected_http": 200,
+        "expected_code": "STARTED",
+        "expected_fields": {
+          "state": "active",
+          "ride": "r1"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rides/r1/end",
+        "actor": "north",
+        "body": {
+          "minutes": 3
+        },
+        "fault": "settlement",
+        "expected_http": 503,
+        "expected_code": "SETTLEMENT_FAILED",
+        "expected_fields": {}
+      }
+    ],
+    "expected_state": {
+      "vehicles": {
+        "v1": "in_use",
+        "v2": "unavailable",
+        "v3": "available"
+      },
+      "rides": {
+        "r1": {
+          "state": "active",
+          "cents": 0
+        }
+      },
+      "events": [
+        [
+          "r1",
+          "start",
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "id": "M12",
+    "criterion": "AC1",
+    "name": "Another tenant cannot end ride",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/rides/start",
+        "actor": "north",
+        "body": {
+          "ride": "r1",
+          "vehicle": "v1"
+        },
+        "fault": null,
+        "expected_http": 200,
+        "expected_code": "STARTED",
+        "expected_fields": {
+          "state": "active",
+          "ride": "r1"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rides/r1/end",
+        "actor": "south",
+        "body": {
+          "minutes": 3
+        },
+        "fault": null,
+        "expected_http": 403,
+        "expected_code": "DENIED",
+        "expected_fields": {}
+      }
+    ],
+    "expected_state": {
+      "vehicles": {
+        "v1": "in_use",
+        "v2": "unavailable",
+        "v3": "available"
+      },
+      "rides": {
+        "r1": {
+          "state": "active",
+          "cents": 0
+        }
+      },
+      "events": [
+        [
+          "r1",
+          "start",
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "id": "M13",
+    "criterion": "AC6",
+    "name": "Invalid duration denied",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/rides/start",
+        "actor": "north",
+        "body": {
+          "ride": "r1",
+          "vehicle": "v1"
+        },
+        "fault": null,
+        "expected_http": 200,
+        "expected_code": "STARTED",
+        "expected_fields": {
+          "state": "active",
+          "ride": "r1"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rides/r1/end",
+        "actor": "north",
+        "body": {
+          "minutes": 0
+        },
+        "fault": null,
+        "expected_http": 400,
+        "expected_code": "INVALID",
+        "expected_fields": {}
+      }
+    ],
+    "expected_state": {
+      "vehicles": {
+        "v1": "in_use",
+        "v2": "unavailable",
+        "v3": "available"
+      },
+      "rides": {
+        "r1": {
+          "state": "active",
+          "cents": 0
+        }
+      },
+      "events": [
+        [
+          "r1",
+          "start",
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "id": "M14",
+    "criterion": "AC6",
+    "name": "Unknown vehicle",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/vehicles/missing",
+        "actor": "north",
+        "body": null,
+        "fault": null,
+        "expected_http": 404,
+        "expected_code": "NOT_FOUND",
+        "expected_fields": {}
+      }
+    ],
+    "expected_state": {
+      "vehicles": {
+        "v1": "available",
+        "v2": "unavailable",
+        "v3": "available"
+      },
+      "rides": {},
+      "events": []
+    }
+  },
+  {
+    "id": "M15",
+    "criterion": "AC1",
+    "name": "Another tenant cannot view ride",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/rides/start",
+        "actor": "north",
+        "body": {
+          "ride": "r1",
+          "vehicle": "v1"
+        },
+        "fault": null,
+        "expected_http": 200,
+        "expected_code": "STARTED",
+        "expected_fields": {
+          "state": "active",
+          "ride": "r1"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rides/r1",
+        "actor": "south",
+        "body": null,
+        "fault": null,
+        "expected_http": 403,
+        "expected_code": "DENIED",
+        "expected_fields": {}
+      }
+    ],
+    "expected_state": {
+      "vehicles": {
+        "v1": "in_use",
+        "v2": "unavailable",
+        "v3": "available"
+      },
+      "rides": {
+        "r1": {
+          "state": "active",
+          "cents": 0
+        }
+      },
+      "events": [
+        [
+          "r1",
+          "start",
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "id": "M16",
+    "criterion": "AC5",
+    "name": "Read final ride state and amount",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/rides/start",
+        "actor": "north",
+        "body": {
+          "ride": "r1",
+          "vehicle": "v1"
+        },
+        "fault": null,
+        "expected_http": 200,
+        "expected_code": "STARTED",
+        "expected_fields": {
+          "state": "active",
+          "ride": "r1"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rides/r1/end",
+        "actor": "north",
+        "body": {
+          "minutes": 3
+        },
+        "fault": null,
+        "expected_http": 200,
+        "expected_code": "ENDED",
+        "expected_fields": {
+          "state": "ended",
+          "cents": 160
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rides/r1",
+        "actor": "north",
+        "body": null,
+        "fault": null,
+        "expected_http": 200,
+        "expected_code": "OK",
+        "expected_fields": {
+          "state": "ended",
+          "cents": 160
+        }
+      }
+    ],
+    "expected_state": {
+      "vehicles": {
+        "v1": "available",
+        "v2": "unavailable",
+        "v3": "available"
+      },
+      "rides": {
+        "r1": {
+          "state": "ended",
+          "cents": 160
+        }
+      },
+      "events": [
+        [
+          "r1",
+          "start",
+          0
+        ],
+        [
+          "r1",
+          "charge",
+          160
+        ]
+      ]
+    }
+  }
+]

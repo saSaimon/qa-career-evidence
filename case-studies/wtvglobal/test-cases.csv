@@ -1,0 +1,6 @@
+Test ID,Scenario,Precondition / steps,Expected result,Priority,Status,Evidence note
+DEMO-WTVGLOBAL-01,Event access,Open a fictional event page with valid and invalid access.,Correct access rules and status are enforced.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-WTVGLOBAL-02,Media playback,Use a non-confidential sample media fixture.,"Playback controls, duration and status are consistent.",P1,NOT RUN,Reconstructed illustrative test design
+DEMO-WTVGLOBAL-03,Network recovery,Interrupt a simulated media/request connection.,The platform reports state and recovers according to requirements.,P1,NOT RUN,Reconstructed illustrative test design
+DEMO-WTVGLOBAL-04,Cross-browser checks,Repeat selected web journeys in supported browsers.,Core flows remain usable across documented support.,P1,NOT RUN,Reconstructed illustrative test design
+DEMO-WTVGLOBAL-05,Form validation,Submit invalid and valid synthetic registration inputs where applicable.,Validation and confirmation follow agreed rules.,P1,NOT RUN,Reconstructed illustrative test design

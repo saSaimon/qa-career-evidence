@@ -1,0 +1,7 @@
+Test ID,Scenario,Precondition / steps,Expected result,Priority,Status,Evidence note
+DEMO-PERFORMANCE-01,Smoke profile,Run a single synthetic user against an isolated local fixture.,All critical assertions pass before higher workload.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-PERFORMANCE-02,Baseline,Run fixed low concurrency with a known request mix.,"Capture throughput, latency percentiles, failures and resource constraints.",P1,NOT RUN,Reconstructed illustrative test design
+DEMO-PERFORMANCE-03,Ramp,Increase bounded load stepwise within approved limits.,Stop conditions are honored; record actual achievable workload.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-PERFORMANCE-04,Soak,Run a controlled-duration fixture scenario.,"Track errors, latency drift, memory and dropped work.",P1,NOT RUN,Reconstructed illustrative test design
+DEMO-PERFORMANCE-05,Volume reconciliation,"Seed fictional records, compare totals and active/inactive breakdown.",Counts and filters match known fixture; no unverified coverage claimed.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-PERFORMANCE-06,Report limitations,Compare measured data to agreed thresholds.,"Distinguish pass, fail, blocked, and unmeasured endpoint scope.",P0,NOT RUN,Reconstructed illustrative test design

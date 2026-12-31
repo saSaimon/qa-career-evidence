@@ -1,0 +1,7 @@
+Test ID,Scenario,Precondition / steps,Expected result,Priority,Status,Evidence note
+DEMO-ENTERPRISE-01,Account list integrity,Seed synthetic active and inactive accounts and query list/filter.,Counts match fixture and pagination/filter semantics.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-ENTERPRISE-02,Role separation,Use two fictional roles to attempt protected actions.,Only assigned permissions permit actions.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-ENTERPRISE-03,Assignment lifecycle,"Create, edit, and reread a synthetic assignment within the permitted tenant.",UI/API and persistence agree after each approved change.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-ENTERPRISE-04,Dependency hierarchy,Change location hierarchy using fictional datasets.,"Dependent choices refresh, invalid stale selections clear and errors are reported.",P1,NOT RUN,Reconstructed illustrative test design
+DEMO-ENTERPRISE-05,Export reconciliation,Export a controlled fixture and compare records to list results.,Export contains the expected authorized records and fields.,P1,NOT RUN,Reconstructed illustrative test design
+DEMO-ENTERPRISE-06,Compatibility,Repeat core fixture journeys in three supported browser engines.,Each browser meets the same acceptance criteria; failures are tracked.,P1,NOT RUN,Reconstructed illustrative test design

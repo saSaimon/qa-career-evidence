@@ -1,0 +1,6 @@
+Test ID,Scenario,Precondition / steps,Expected result,Priority,Status,Evidence note
+DEMO-OCR-01,Digit-level accuracy,Compare two synthetic reference strings against predicted text.,Correct-character rate and error counts use the same declared denominator.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-OCR-02,Version regression,Run the same fixed examples against multiple model versions.,Comparison preserves identical fixture set and reports per-version errors.,P1,NOT RUN,Reconstructed illustrative test design
+DEMO-OCR-03,Ambiguous handwriting,Use synthetic ambiguous character examples.,Uncertain or incorrect readings are categorized without guessing ground truth.,P1,NOT RUN,Reconstructed illustrative test design
+DEMO-OCR-04,Missing characters,Remove a symbol from a synthetic prediction.,Missing and incorrect detections are counted explicitly.,P1,NOT RUN,Reconstructed illustrative test design
+DEMO-OCR-05,Per-character breakdown,Separate errors by character group.,Concentrated failure patterns remain visible despite aggregate accuracy.,P1,NOT RUN,Reconstructed illustrative test design

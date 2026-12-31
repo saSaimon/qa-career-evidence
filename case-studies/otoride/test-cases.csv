@@ -1,0 +1,9 @@
+Test ID,Scenario,Precondition / steps,Expected result,Priority,Status,Evidence note
+DEMO-OTORIDE-01,Rider journey,"With a fictional eligible rider and available vehicle, create a reservation and start a ride.",The authenticated rider can progress through reservation/start; state and audit event agree.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-OTORIDE-02,Tenant boundaries,Compare permissions for two fictional fleets and attempt access outside the authorized fleet.,Unauthorized vehicle or trip details are not returned.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-OTORIDE-03,Vehicle eligibility,Attempt to start a trip for a vehicle marked unavailable.,"Start is refused, no ride created and vehicle status remains unchanged.",P0,NOT RUN,Reconstructed illustrative test design
+DEMO-OTORIDE-04,Connectivity interruption,Simulate an unavailable unlock response during ride initiation.,No success claim or charge occurs before verified unlock.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-OTORIDE-05,Billing reconciliation,End a synthetic ride with known start/end timestamps and rates.,Calculated amount matches the declared billing contract and visible receipt.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-OTORIDE-06,Geofence rules,"Exercise fictional allowed, restricted and parking zones.",Expected configured boundary behavior is applied consistently across app and dashboard.,P1,NOT RUN,Reconstructed illustrative test design
+DEMO-OTORIDE-07,AI action grounding,Give a support agent a failed simulated tool response.,No success claim; evidence and failure status agree.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-OTORIDE-08,Regression traceability,Change a synthetic fleet configuration then replay affected flow.,The updated state appears only in authorized surfaces; independent assertions report results.,P1,NOT RUN,Reconstructed illustrative test design

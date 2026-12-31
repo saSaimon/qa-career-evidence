@@ -1,0 +1,7 @@
+Test ID,Scenario,Precondition / steps,Expected result,Priority,Status,Evidence note
+DEMO-RAYCON-TUNES-01,Device discovery,Scan using an approved test audio device.,Correct device identity and pairing status are displayed.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-RAYCON-TUNES-02,Connectivity lifecycle,Disconnect/reconnect Bluetooth and background/foreground the app.,App recovers without duplicate or stale device state.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-RAYCON-TUNES-03,Control mapping,Change a supported control on a compatible fixture.,Device behavior and app state agree after reconnect.,P1,NOT RUN,Reconstructed illustrative test design
+DEMO-RAYCON-TUNES-04,Sound profile,Choose an available EQ profile and verify persisted setting.,Selected mode remains consistent where supported.,P1,NOT RUN,Reconstructed illustrative test design
+DEMO-RAYCON-TUNES-05,Firmware status,"With approved firmware and compatible test device, validate version checks.",Correct version and eligibility appear; unsupported device remains unchanged.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-RAYCON-TUNES-06,Battery reporting,Compare app display with device-reported value over a controlled interval.,Battery representation follows the agreed device-reporting contract.,P1,NOT RUN,Reconstructed illustrative test design

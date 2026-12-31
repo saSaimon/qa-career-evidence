@@ -1,0 +1,7 @@
+Test ID,Scenario,Precondition / steps,Expected result,Priority,Status,Evidence note
+DEMO-QVIN-01,Cross-platform workflow,"Use fictional sample data on Android, iOS, iPad and dashboard.",Expected status and field values agree across supported surfaces.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-QVIN-02,Role access,Attempt an unauthorized view using two synthetic roles.,Protected clinical-style fixture details remain inaccessible.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-QVIN-03,Data input,Submit valid and invalid synthetic form inputs.,Validation and persisted records follow requirements.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-QVIN-04,Workflow state,Advance a fictional case through an explicitly defined transition.,All authorized surfaces display the same state.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-QVIN-05,Session lifecycle,Expire or sign out of a test session and revisit a protected view.,Protected data is not displayed after authorization is lost.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-QVIN-06,Accessibility and fit,Review equivalent iPad and phone flows at supported sizes.,Controls and text remain usable without unintended clipping.,P1,NOT RUN,Reconstructed illustrative test design

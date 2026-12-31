@@ -1,0 +1,6 @@
+Test ID,Scenario,Precondition / steps,Expected result,Priority,Status,Evidence note
+DEMO-POWERLEY-01,PowerBridge setup,Pair an authorized lab fixture and check device identification.,The app accurately reflects connected hardware and setup state.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-POWERLEY-02,Energy measurement,Feed a small set of synthetic readings with known timestamps.,Displayed trend follows fixture readings and units.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-POWERLEY-03,Offline/reconnect,Interrupt lab connectivity then restore it.,App reports connectivity status and reconciles updates without duplication.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-POWERLEY-04,Energy insight grounding,Use synthetic energy data and compare an AI-generated insight.,Insight does not contradict input facts; unknown data is not invented.,P1,NOT RUN,Reconstructed illustrative test design
+DEMO-POWERLEY-05,Cross-device persistence,Reopen the app after an update and compare state.,Expected device and reading state persists.,P1,NOT RUN,Reconstructed illustrative test design

@@ -1,0 +1,6 @@
+Test ID,Scenario,Precondition / steps,Expected result,Priority,Status,Evidence note
+DEMO-CANVAS8-01,Web navigation,Navigate among documented public product sections.,"Links, navigation state and content render as intended.",P1,NOT RUN,Reconstructed illustrative test design
+DEMO-CANVAS8-02,Search/filter behavior,Use a fictional searchable content fixture where supported.,Results match the filter and empty states are handled.,P1,NOT RUN,Reconstructed illustrative test design
+DEMO-CANVAS8-03,Responsive layout,Compare suitable desktop and mobile viewport sizes.,Core content and controls remain legible.,P1,NOT RUN,Reconstructed illustrative test design
+DEMO-CANVAS8-04,Error recovery,Simulate a failed fixture request.,The page recovers or displays a useful error without misleading stale content.,P1,NOT RUN,Reconstructed illustrative test design
+DEMO-CANVAS8-05,Regression,Retest changed user journeys alongside related flows.,Unchanged behaviors remain consistent with acceptance criteria.,P1,NOT RUN,Reconstructed illustrative test design

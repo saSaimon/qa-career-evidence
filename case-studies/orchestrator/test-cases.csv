@@ -1,0 +1,8 @@
+Test ID,Scenario,Precondition / steps,Expected result,Priority,Status,Evidence note
+DEMO-ORCHESTRATOR-01,Ticket intake,Load a fictional ticket containing unique acceptance criteria.,All mandatory criteria are mapped to scenarios.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-ORCHESTRATOR-02,Invalid plan,"Return a duplicate, incomplete or unknown scenario list from a simulated planner.",Plan validation rejects it and a deterministic safe plan is used.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-ORCHESTRATOR-03,Device preflight,Use a simulated device adapter with mismatched fixture build.,Execution stops before a misleading verdict.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-ORCHESTRATOR-04,Independent assertion,Execute a synthetic app action that returns misleading success.,Oracle checks state and tool trace independently and blocks.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-ORCHESTRATOR-05,Evidence persistence,Run a scenario with observed expected and actual state.,"Report includes case ID, result, evidence and reason.",P1,NOT RUN,Reconstructed illustrative test design
+DEMO-ORCHESTRATOR-06,Retest,Replay a known scenario after a synthetic fix.,Track original and new results separately; no historical overwrite.,P1,NOT RUN,Reconstructed illustrative test design
+DEMO-ORCHESTRATOR-07,AI failure triage,Provide a fictional failed trace to the planner.,Suggested classification stays advisory; verdict remains deterministic.,P1,NOT RUN,Reconstructed illustrative test design

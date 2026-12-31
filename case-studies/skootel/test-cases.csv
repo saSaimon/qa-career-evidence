@@ -1,0 +1,6 @@
+Test ID,Scenario,Precondition / steps,Expected result,Priority,Status,Evidence note
+DEMO-SKOOTEL-01,White-label setup,Open a fictional client deployment and check configured branding and supported location.,Displayed client identity and config are consistent without exposing another tenant.,P1,NOT RUN,Reconstructed illustrative test design
+DEMO-SKOOTEL-02,Rider sign-in,Authenticate a synthetic rider then reopen the app.,Session behavior follows explicit requirements.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-SKOOTEL-03,Vehicle selection,"Select an eligible vehicle, then repeat with an unavailable fixture.",Eligible and unavailable states produce different correct outcomes.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-SKOOTEL-04,Client-specific configuration,Switch the test fixture between two client configs.,Each deployment honors only its own configuration.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-SKOOTEL-05,Recovery,Interrupt a simulated request and retry once.,No duplicate reservation or charge; an actionable error is shown.,P0,NOT RUN,Reconstructed illustrative test design

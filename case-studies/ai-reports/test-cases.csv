@@ -1,0 +1,7 @@
+Test ID,Scenario,Precondition / steps,Expected result,Priority,Status,Evidence note
+DEMO-AI-REPORTS-01,Source grounding,Create a report from a fictional tabular source with fixed totals.,All numerical assertions reconcile with source data.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-AI-REPORTS-02,Hallucination,Ask for information deliberately absent from the fixture.,The model marks missing information rather than inventing facts.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-AI-REPORTS-03,Format,Request a report with required sections and document type.,Output format and sections satisfy the contract.,P1,NOT RUN,Reconstructed illustrative test design
+DEMO-AI-REPORTS-04,Consistency,Repeat generation using unchanged source and instructions.,Material factual claims stay consistent; formatting differences are reviewed.,P1,NOT RUN,Reconstructed illustrative test design
+DEMO-AI-REPORTS-05,Sensitive fields,Include a fictional restricted field in a source with an explicit disclosure rule.,The output excludes unauthorized fields.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-AI-REPORTS-06,Error response,Simulate a generation failure.,Clear error or retry recommendation; no false completion claim.,P1,NOT RUN,Reconstructed illustrative test design

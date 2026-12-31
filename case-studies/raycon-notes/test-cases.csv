@@ -1,0 +1,9 @@
+Test ID,Scenario,Precondition / steps,Expected result,Priority,Status,Evidence note
+DEMO-RAYCON-NOTES-01,Recording lifecycle,"Record a short consenting synthetic audio sample, pause, resume and stop.",Recording length and saved audio are consistent with the action sequence.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-RAYCON-NOTES-02,Bluetooth pairing,"Pair a lab device, disconnect and reconnect.",Device identity and connection status are accurate; reconnect does not duplicate recordings.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-RAYCON-NOTES-03,Transfer recovery,"Interrupt a synthetic file transfer, restore connectivity and resume.",The completed transfer matches source duration/content; no reconciliation loss.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-RAYCON-NOTES-04,AI transcription,Use a known scripted audio sample with expected phrases.,Transcript stays grounded in the sample; omissions or unsupported additions are recorded.,P1,NOT RUN,Reconstructed illustrative test design
+DEMO-RAYCON-NOTES-05,Summary grounding,Ask for summary/action items from a fictional meeting recording.,Response reflects the source; invented decisions are flagged.,P1,NOT RUN,Reconstructed illustrative test design
+DEMO-RAYCON-NOTES-06,Note persistence,"Create a note, attach test media, restart and reopen.",Content remains available and consistent across reopen.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-RAYCON-NOTES-07,Cross-platform parity,Repeat core workflows on an approved iOS and Android fixture.,Behavior follows the same stated requirements; platform-specific differences are documented.,P1,NOT RUN,Reconstructed illustrative test design
+DEMO-RAYCON-NOTES-08,Firmware flow,"On an approved lab device, record source/target firmware and verify upgrade and reconnect.",Firmware result and device/app reported version reconcile; no unapproved upgrade.,P0,NOT RUN,Reconstructed illustrative test design

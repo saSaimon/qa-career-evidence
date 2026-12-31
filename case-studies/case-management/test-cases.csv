@@ -1,0 +1,6 @@
+Test ID,Scenario,Precondition / steps,Expected result,Priority,Status,Evidence note
+DEMO-CASE-MANAGEMENT-01,Configuration mapping,Set a fictional customer configuration and create a case.,Fields and available actions match selected config.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-CASE-MANAGEMENT-02,Calculation,Enter fixed synthetic values with independently computed expected total.,Displayed and saved values reconcile.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-CASE-MANAGEMENT-03,Document generation,Generate a PDF from synthetic data with known fields.,Output contains correct expected mapping and formatting.,P1,NOT RUN,Reconstructed illustrative test design
+DEMO-CASE-MANAGEMENT-04,Cross-device layout,Open the same workflow on approved desktop and iPad sizes.,Fields and required actions remain usable.,P1,NOT RUN,Reconstructed illustrative test design
+DEMO-CASE-MANAGEMENT-05,Regression and retest,Replay critical case flow after a controlled change.,Original defect and retest outcomes are kept separate.,P1,NOT RUN,Reconstructed illustrative test design

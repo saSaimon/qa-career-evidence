@@ -1,0 +1,6 @@
+Test ID,Scenario,Precondition / steps,Expected result,Priority,Status,Evidence note
+DEMO-VLM-01,Prompt behavior,Ask a fictional agent to answer grounded in a synthetic reference.,Response is relevant and not contradictory to the reference.,P1,NOT RUN,Reconstructed illustrative test design
+DEMO-VLM-02,Execution state,Trigger a simulated multi-step task that fails at an intermediate step.,Final status matches trace; partial success is not full completion.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-VLM-03,Evaluation,Generate an expected/actual result and independent rubric.,Review fields remain traceable; unknown evidence triggers review.,P1,NOT RUN,Reconstructed illustrative test design
+DEMO-VLM-04,Authentication,Use an unauthenticated and authorized fixture.,Protected workflows require authentication.,P0,NOT RUN,Reconstructed illustrative test design
+DEMO-VLM-05,Cross-module regression,Repeat a defined workflow after a simulated change.,Expected state and adjacent flows are validated against requirements.,P1,NOT RUN,Reconstructed illustrative test design
