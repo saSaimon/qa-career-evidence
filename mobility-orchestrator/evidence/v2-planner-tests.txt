@@ -1,0 +1,21 @@
+test_clean (test_orchestrate.OrchestratorTests.test_clean) ... ok
+test_duplicate_charge_oracle (test_orchestrate.OrchestratorTests.test_duplicate_charge_oracle) ... ok
+test_mandatory_criteria (test_orchestrate.OrchestratorTests.test_mandatory_criteria) ... ok
+test_mutations (test_orchestrate.OrchestratorTests.test_mutations) ... ok
+test_planner_fallback (test_orchestrate.OrchestratorTests.test_planner_fallback) ... ok
+test_silent_write_oracle (test_orchestrate.OrchestratorTests.test_silent_write_oracle) ... ok
+test_complete_plan (test_v2_planner.PlannerV2.test_complete_plan) ... ok
+test_distinct_scenarios (test_v2_planner.PlannerV2.test_distinct_scenarios) ... ok
+test_duplicate_catalogue_row (test_v2_planner.PlannerV2.test_duplicate_catalogue_row) ... ok
+test_duplicate_criterion (test_v2_planner.PlannerV2.test_duplicate_criterion) ... ok
+test_duplicate_rejected (test_v2_planner.PlannerV2.test_duplicate_rejected) ... ok
+test_missing_criterion (test_v2_planner.PlannerV2.test_missing_criterion) ... ok
+test_missing_rejected (test_v2_planner.PlannerV2.test_missing_rejected) ... ok
+test_non_string_rejected (test_v2_planner.PlannerV2.test_non_string_rejected) ... ok
+test_reorder_allowed (test_v2_planner.PlannerV2.test_reorder_allowed) ... ok
+test_unknown_rejected (test_v2_planner.PlannerV2.test_unknown_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 2.035s
+
+OK

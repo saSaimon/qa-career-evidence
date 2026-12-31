@@ -50,3 +50,24 @@ python3.15 orchestrate.py --planner ollama --output runs/ai-01
 ```
 
 No real devices or third-party target services are involved. In a genuine system, use an approved isolated QA tenant, verified authentication/authorization, actual device adapters, independent expectations, approved test data and human release review. This prototype is not an implementation of a client's business rules.
+
+## Expanded v2: 262 unique contract scenarios
+
+V2 is a separately authored **fictional** API contract, not a replacement for the original v1 evidence above. The synthetic service adds exact rider/tenant and viewer role boundaries, reservation/activation/cancellation, a zero-cost reservation/cancellation and integer tariff, idempotent replies, and persisted audit events. The planner validates exact mandatory ticket IDs, rejects missing/unknown/duplicate selections, and accepts only reordering. No real model is used for v2; the original actual Ollama-assisted plan is retained separately.
+
+- [Ticket and requirements](ticket-v2.json) · [262-case catalogue and expected HTTP/SQL state](matrix-v2.csv)
+- [Regression evidence and coverage breakdown](evidence/V2-RESULTS.md) · [Clean case-level actual/expected evidence](evidence/v2-clean/results.csv)
+- [Combined mutation case-level evidence](evidence/v2-all/results.csv) · [Machine-readable mutation summaries](evidence/v2-regression-summary.json)
+- [Planner integrity unit evidence](evidence/v2-planner-tests.txt)
+
+**Verified:** 262/262 clean cases passed, 399 actual HTTP steps, 1,995/1,995 exact status/JSON/SQL checks; each of five intentional mutation types blocked release, with 62 unique cases failing in the combined mutant. Every case uses its own loopback-only service and fresh database; compare every response and exact persisted vehicle/ride/audit rows after every step. No product sign-off, real-time device control, actual payment, vulnerability certification or load/capacity claim. Requests, checks, and repeated mutant runs are not counted as distinct scenarios. No employer code or data.
+
+```bash
+python3.15 -B matrix_v2.py
+python3.15 -B -m unittest discover -s tests -v
+python3.15 -B orchestrate_v2.py --output runs/v2-clean
+python3.15 -B orchestrate_v2.py --mutation all --output runs/v2-mutants
+# An exit of 1 is expected for mutant runs, meaning the regression gate blocked release.
+```
+
+Other supported individual mutations are `tenant`, `false_success`, `duplicate_charge`, `silent_write`, and `pricing`. New output directories are required on every run, and only synthetic loopback HTTP is issued. Scripts use the Python standard library.

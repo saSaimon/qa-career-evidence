@@ -21,6 +21,20 @@ jobs:
           python orchestrate.py --mutation all --output runs/mutations
           code=$?
           test "$code" -eq 1
+      - name: Execute expanded 262-case contract and independent state oracle
+        run: |
+          python orchestrate_v2.py --output runs/v2-clean
+          python -c 'import json; s=json.load(open("runs/v2-clean/report.json"))["summary"]; assert s["executed"]==262 and s["passed"]==262 and s["checks_passed"]==s["checks_total"] and s["errors"]==0'
+      - name: Each injected failure family must block release
+        run: |
+          for mutation in tenant false_success duplicate_charge silent_write pricing all; do
+            set +e
+            python orchestrate_v2.py --mutation "$mutation" --output "runs/v2-$mutation"
+            code=$?
+            set -e
+            test "$code" -eq 1
+            python -c 'import json,sys; s=json.load(open("runs/v2-"+sys.argv[1]+"/report.json"))["summary"]; assert s["executed"]==262 and s["failed"]>0 and s["errors"]==0 and s["gate"]=="BLOCKED"' "$mutation"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: fictional-mobility-evidence
